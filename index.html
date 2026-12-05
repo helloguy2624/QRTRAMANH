@@ -1,14 +1,154 @@
 <!DOCTYPE html>
+<html lang="vi">
 <head>
-    <title>Hướng Dẫn Sử Dụng</title>
     <meta charset="utf-8">
+    <!-- Dòng này bắt buộc phải có để chữ không bị thu nhỏ xíu trên điện thoại -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Sử Dụng</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f9;
+            color: #222;
+        }
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            font-size: 22px;
+            text-align: center;
+            color: #d63384;
+            margin-top: 0;
+        }
+        p {
+            font-size: 16px;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .link-box {
+            background: #f0f4ff;
+            border: 1.5px dashed #4a7aff;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        #gift-link {
+            display: block;
+            font-family: monospace;
+            font-size: 15px;
+            color: #0056b3;
+            word-break: break-all; /* Tự xuống dòng nếu link dài trên màn hình nhỏ */
+            margin-bottom: 12px;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .btn-copy {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-copy:active {
+            transform: scale(0.98);
+        }
+        .note-box {
+            background: #fff8e6;
+            border-left: 4px solid #f59f00;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        .note-box b {
+            display: block;
+            margin-bottom: 8px;
+        }
+        .note-box b:last-child {
+            margin-bottom: 0;
+        }
+    </style>
 </head>
 <body>
+
+<div class="card">
     <h1>HƯỚNG DẪN MỞ QUÀ NHA</h1>
-    <P>1, Nếu m dùng điện thoại để quét mã thì copy đoạn link sau rồi gửi cho nick clone trên fb của m (hoặc làm gì đó tương tự để đưa lên laptop mở) rồi đăng nhập trên laptop / pc rồi copy link đấy để mở link</P>
-    <p>https://helloguy2624.github.io/Qua_cho_ki_yeu_TramAnh_done/ link đây nha</p>
-    <p>"nếu m không copy dược do chữ nhỏ quá thì m chụp màn hình lại rồi đưa lên AI , bảo nó viết lại link để copy nha"</p>
-    <p>2, Nếu m dùng máy tính thì copy trực tiếp link rồi dán lên thanh tìm kiếm của máy tính nha </p>
-    <b>món quà chỉ hoạt động tốt trên máy tính, xin lỗi vì sự bất tiện, có vấn để gì thì ib mess t nha, và m hãy mở món quà này khi nào m thức sự rảnh nhé!</b>
-    <b>ưu tiên mở trên cốc cốc nhé, nếu google chorme mở bị lag thì mở trên cốc cốc hoặc edge nha.</b>
+    
+    <p><b>1,</b> Nếu m dùng điện thoại để quét mã thì bấm nút copy bên dưới (hoặc bôi đen đoạn link) rồi gửi cho nick clone trên fb của m (hoặc làm gì đó tương tự để đưa lên laptop mở) rồi đăng nhập trên laptop / pc để mở link:</p>
+    
+    <div class="link-box">
+        <span id="gift-link">https://helloguy2624.github.io/Qua_cho_ki_yeu_TramAnh_done/</span>
+        <button class="btn-copy" onclick="copyLink(this)">📋 Bấm vào đây để Copy Link</button>
+    </div>
+
+    <p><i>"Nếu m không copy được do trình duyệt chặn thì m chụp màn hình lại rồi đưa lên AI, bảo nó viết lại link để copy nha"</i></p>
+    
+    <p><b>2,</b> Nếu m dùng máy tính thì copy trực tiếp link ở trên rồi dán lên thanh tìm kiếm của máy tính nha.</p>
+    
+    <div class="note-box">
+        <b>⚠️ Món quà chỉ hoạt động tốt trên máy tính, xin lỗi vì sự bất tiện, có vấn đề gì thì ib mess t nha, và m hãy mở món quà này khi nào m thực sự rảnh nhé!</b>
+        <b>🌐 Ưu tiên mở trên Cốc Cốc nhé, nếu Google Chrome mở bị lag thì mở trên Cốc Cốc hoặc Edge nha.</b>
+    </div>
+</div>
+
+<script>
+    function copyLink(btn) {
+        const linkText = document.getElementById("gift-link").innerText.trim();
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(linkText).then(() => {
+                baoThanhCong(btn);
+            }).catch(() => {
+                copyDuPhong(linkText, btn);
+            });
+        } else {
+            copyDuPhong(linkText, btn);
+        }
+    }
+
+    function copyDuPhong(text, btn) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+
+        try {
+            document.execCommand('copy');
+            baoThanhCong(btn);
+        } catch (err) {
+            alert("Trình duyệt đang chặn copy tự động, m nhấn giữ trực tiếp vào dòng link màu xanh ở trên để sao chép nhé!");
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function baoThanhCong(btn) {
+        btn.innerText = "✅ Đã copy link thành công!";
+        btn.style.backgroundColor = "#28a745";
+        setTimeout(() => {
+            btn.innerText = "📋 Bấm vào đây để Copy Link";
+            btn.style.backgroundColor = "#007bff";
+        }, 2500);
+    }
+</script>
+
 </body>
+</html>
